@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --radius: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: monospace, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Links + botones base */
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(17, 24, 39, 0.12);
+  outline-offset: 2px;
+}
+
+/* INDEX (index.html) #welcome + #user */
+body:has(#welcome),
+body:has(#user) {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+#welcome,
+#user {
+  width: min(520px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+
+#welcome p,
+#user p {
+  margin: 0 0 14px 0;
+  color: var(--muted);
+}
+
+#user p {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Form login */
+#login {
+  display: grid;
+  gap: 12px;
+}
+
+#login input[type='email'] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  background: #fff;
+}
+
+#login input[type='email']:focus {
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+#login button[type='submit']:hover {
+  filter: brightness(1.05);
+}
+
+/* WELCOME (welcome.html) */
+body:has(#currentUser),
+body:has(#welcomeMessage) {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+body:has(#currentUser) > div,
+body:has(#welcomeMessage) > div {
+  width: min(560px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+}
+
+/* spacing entre bloques */
+body:has(#currentUser) > div + div {
+  margin-top: 14px;
+}
+
+/* Texto principal */
+#currentUser {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+#welcomeMessage {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Link a cuestionario */
+body:has(#currentUser) > a {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #111827;
+  background: #111827;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+body:has(#currentUser) > a:hover {
+  filter: brightness(1.05);
+}
+
+/* CUESTIONARIO (cuestionario.html) */
+body:has(#questionary) {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+}
+
+/* Las dos cajas (sections) */
+body:has(#questionary) > section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+body:has(#questionary) > section:first-of-type {
+  width: 360px;
+}
+
+body:has(#questionary) > section:last-of-type {
+  width: 520px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+/* Formulario */
+#questionary {
+  display: grid;
+  gap: 10px;
+}
+
+#questionary label {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-top: 4px;
+}
+
+#questionary input[type='text'],
+#questionary input[type='number'] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+#questionary input[type='text']:focus,
+#questionary input[type='number']:focus {
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+#questionary input[type='radio'] {
+  margin-right: 6px;
+}
+
+/* Botones: Atrás y Grabar en la misma línea */
+#backLink,
+#submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+#backLink {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: var(--text);
+}
+
+#backLink.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#submit {
+  border: 1px solid #111827;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
+
+#submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* alineación */
+#questionary > a#backLink {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+#questionary > button#submit {
+  justify-self: end;
+  margin-top: 10px;
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+thead th {
+  text-align: left;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: #4eaae8;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: #fafafa;
+}
+
+#questionsSection {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+#loadingQuestions {
+  margin: 0;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* cuando aparezca la tabla, que ocupe todo el ancho */
+#questionsTable {
+  width: 100%;
+}

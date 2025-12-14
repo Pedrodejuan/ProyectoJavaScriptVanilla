@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuestionario</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section>
+      <form id="questionary">
+        <label for="question">Pregunta</label>
+        <input type="text" name="question" required />
+        <label for="true">Verdadero</label>
+        <input type="radio" name="response" value="true" required />
+        <label for="false">Falso</label>
+        <input type="radio" name="response" value="false" required />
+        <label for="grade">Puntuación</label>
+        <input
+          type="number"
+          name="grade"
+          id="grade"
+          min="10"
+          max="20"
+          required
+        />
+
+        <a href="welcome.html" id="backLink">Atrás</a>
+        <button id="submit" type="submit" disabled>Grabar</button>
+      </form>
+    </section>
+    <section id="questionsSection">
+      <p id="loadingQuestions">Cargando preguntas...</p>
+
+      <table id="questionsTable" class="hidden">
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th>Respuesta</th>
+            <th>Puntuación</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <script src="questionary.js"></script>
+  </body>
+</html>
